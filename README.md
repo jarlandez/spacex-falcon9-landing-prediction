@@ -1,6 +1,6 @@
 # SpaceX Falcon 9 First Stage Landing Prediction
 
-Capstone project focused on collecting, cleaning, and preparing SpaceX Falcon 9 historical launch data to predict first-stage landing success.
+Capstone project focused on collecting, cleaning, exploring, and preparing SpaceX Falcon 9 historical launch data to predict first-stage landing success.
 
 ## Project Structure & Deliverables
 
@@ -12,9 +12,18 @@ Capstone project focused on collecting, cleaning, and preparing SpaceX Falcon 9 
   * Scrapes historical Falcon 9 and Falcon Heavy launch tables from the June 9, 2021 Wikipedia snapshot using `requests` and `BeautifulSoup`.
   * Parses table headers and launch attributes (`Flight No.`, `Date`, `Time`, `Version Booster`, `Launch site`, `Payload`, `Payload mass`, `Orbit`, `Customer`, `Launch outcome`, and `Booster landing`).
   * Builds a structured pandas `DataFrame` and exports it to `spacex_web_scraped.csv`.
+* **Data Wrangling (`labs-jupyter-spacex-Data wrangling.ipynb` & `dataset_part_2.csv`):**
+  * Inspects missing value percentages and column data types across `dataset_part_1.csv`.
+  * Summarizes launch counts by `LaunchSite`, `Orbit`, and `Outcome`, mapping unsuccessful/unattempted landings (`bad_outcomes`) to `0` and successful landings to `1` in the `Class` target column (~66.67% success rate).
+  * Exports the labeled dataset to `dataset_part_2.csv`.
+* **Exploratory Data Analysis with SQL (`jupyter-labs-eda-sql-coursera_sqllite.ipynb`):**
+  * Loads `Spacex.csv` into SQLite (`SPACEXTBL` and `SPACEXTABLE`) and queries data via `%sql` magic commands.
+  * Evaluates unique launch sites, `CCA%` records, total payload mass for `NASA (CRS)` (`45,596 kg`), average payload mass for `F9 v1.1` (`2,928.4 kg`), first ground pad landing success (`2015-12-22`), drone ship successes between `4,000` and `6,000 kg`, mission outcomes, max payload boosters, 2015 drone ship failures, and landing outcome counts between `2010-06-04` and `2017-03-20`.
+* **Exploratory Data Analysis & Feature Engineering (`DS0203EN_module_2_edadataviz.ipynb` & `dataset_part_3.csv`):**
+  * Visualizes landing outcomes across `FlightNumber`, `PayloadMass`, `LaunchSite`, `Orbit`, and yearly trends using `seaborn` and `matplotlib`.
+  * Applies one-hot encoding (`pd.get_dummies`) to `Orbit`, `LaunchSite`, `LandingPad`, and `Serial` (`features_one_hot`, 80 columns), casts all features to `float64`, and exports `dataset_part_3.csv`.
 
 ## Next Steps
 
-* Exploratory Data Analysis (EDA) with SQL and visualization libraries
 * Interactive visual analytics and dashboarding
 * Machine learning classification models for first-stage landing prediction
